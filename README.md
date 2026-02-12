@@ -57,3 +57,46 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+## DESCRIPCION
+
+## Pasarela de Pagos – Strategy + Eventos + Colas (Laravel)
+Este proyecto simula el proceso de un pago
+
+-Strategy Pattern para manejar múltiples métodos de pago (Se utilizan las estrategias
+con el fin de que a futuro existan mas metodos de pagos o por su defecto menos y no 
+afecte el la logica de negocio)
+
+-Eventos y Listeners para desacoplar procesos (Se implementa un disparador de eventos 
+que envia notificaciones desacoplado total del proceso de la transaccion del pago)
+
+-Colas para enviar notificaciones de forma asíncrona (El envio de notificaciones se realiza bajo un procesamiento asincrono,  que no bloquea la transaccion y en caso de no 
+encontrase disponible el sistema este esperara que este nuevamente disponible)
+
+# INICIO DEL PROYECTO 
+
+php artisan serve 
+
+# INICO DE LAS QEUES 
+
+php artisan queue:work
+
+# API A CONSUMIR
+
+- POST /payments?method=pse
+- params 
+    {
+        "method":"string",
+        "amount":int
+    }
+
+# LISTADO DE METODOS 
+
+- CREDIT_CARD
+- PSE
+- DEBIT_CARD
+
+
+
+
